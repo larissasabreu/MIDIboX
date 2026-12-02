@@ -1,4 +1,5 @@
-﻿using Nefarius.ViGEm.Client.Targets;
+﻿using NAudio.SoundFont;
+using Nefarius.ViGEm.Client.Targets;
 using Nefarius.ViGEm.Client.Targets.Xbox360;
 
 // This class maps MIDI notes to Xbox 360 controller inputs
@@ -16,25 +17,41 @@ public class HitboxMapper
         switch (note)
         {
             // I'm using M-VAVE SMK-25
-            // The notes changes with transposition
-            // So if it is +2:
 
-            // D-Pad
+            // Left Analog Stick
             // C
-            case 72: 
-                controller.SetButtonState(Xbox360Button.Left, pressed); 
+            case 48:
+                controller.SetAxisValue(Xbox360Axis.LeftThumbX, pressed ? short.MinValue : (short)0);
                 break;
             // C#
-            case 73: 
-                controller.SetButtonState(Xbox360Button.Down, pressed); 
+            case 49:
+                controller.SetAxisValue(Xbox360Axis.LeftThumbY, pressed ? short.MinValue : (short)0);
                 break;
             // D
-            case 74: 
-                controller.SetButtonState(Xbox360Button.Right, pressed); 
+            case 50:
+                controller.SetAxisValue(Xbox360Axis.LeftThumbX, pressed ? short.MaxValue : (short)0);
                 break;
             // D#
-            case 75: 
-                controller.SetButtonState(Xbox360Button.Up, pressed); 
+            case 51:
+                controller.SetAxisValue(Xbox360Axis.LeftThumbY, pressed ? short.MaxValue : (short)0);
+                break;
+
+            // D-Pad
+            // E
+            case 52:
+                controller.SetButtonState(Xbox360Button.Left, pressed);
+                break;
+            // F
+            case 53:
+                controller.SetButtonState(Xbox360Button.Down, pressed);
+                break;
+            // F#
+            case 54:
+                controller.SetButtonState(Xbox360Button.Right, pressed);
+                break;
+            // G
+            case 55:
+                controller.SetButtonState(Xbox360Button.Up, pressed);
                 break;
 
 
@@ -52,16 +69,20 @@ public class HitboxMapper
             // ABXY
             // Using the other notes as ABXY
             // TRIAD
-            case 89: controller.SetButtonState(Xbox360Button.A, pressed); 
+            case 65:
+                controller.SetButtonState(Xbox360Button.A, pressed);
                 break;
             // 7TH
-            case 90: controller.SetButtonState(Xbox360Button.B, pressed); 
+            case 66:
+                controller.SetButtonState(Xbox360Button.B, pressed);
                 break;
             // 9TH
-            case 91: controller.SetButtonState(Xbox360Button.X, pressed); 
+            case 67:
+                controller.SetButtonState(Xbox360Button.X, pressed);
                 break;
             // RAND
-            case 92: controller.SetButtonState(Xbox360Button.Y, pressed); 
+            case 68:
+                controller.SetButtonState(Xbox360Button.Y, pressed);
                 break;
 
             //LB RB LT RT
@@ -74,25 +95,6 @@ public class HitboxMapper
                 controller.SetSliderValue(Xbox360Slider.RightTrigger, pressed ? (byte)255 : (byte)0);
                 break;
 
-            // PAD 7
-            case 38:
-                controller.SetButtonState(Xbox360Button.RightShoulder, pressed); 
-                break;
-            // PAD 3
-            case 42:
-                controller.SetButtonState(Xbox360Button.LeftThumb, pressed); 
-                break;
-
-            //Start & Select
-            // PAD 1
-            case 40:
-                controller.SetButtonState(Xbox360Button.Start, pressed); 
-                break;
-            // PAD 5
-            case 36:
-                controller.SetButtonState(Xbox360Button.Back, pressed); 
-                break;
         }
     }
 }
-
