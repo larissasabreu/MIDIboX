@@ -5,6 +5,8 @@ public class MidiListener
     private MidiIn midiIn;
     private HitboxMapper mapper;
 
+    bool midiAvailable = MidiIn.NumberOfDevices > 0;
+
     public MidiListener(HitboxMapper mapper)
     {
         this.mapper = mapper;

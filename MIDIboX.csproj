@@ -4,12 +4,14 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
+	 <ApplicationIcon>MIDIboX.ico</ApplicationIcon>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="Nefarius.ViGEm.Client" Version="1.21.256" />
+	<Content Include="MIDIboX.ico" />
   </ItemGroup>
 
 </Project>
